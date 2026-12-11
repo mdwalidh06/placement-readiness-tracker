@@ -1,0 +1,25 @@
+[build]
+  base = "client"
+  command = "npm ci && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Option A (Recommended): Set VITE_API_URL in Netlify Site Settings -> Environment variables
+#   e.g. VITE_API_URL = https://your-backend-service.onrender.com
+#
+# Option B: Proxy /api/* requests through Netlify to your deployed Express backend.
+# Uncomment the block below and replace the placeholder URL with your backend origin:
+#
+# [[redirects]]
+#   from = "/api/*"
+#   to = "https://your-backend-service.onrender.com/api/:splat"
+#   status = 200
+#   force = true
+
+# Single-Page Application fallback for React Router
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
